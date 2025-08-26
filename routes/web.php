@@ -1,6 +1,8 @@
 <?php
 
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AlunoController;
 
 Route::view('/', 'welcome');
 
@@ -11,5 +13,10 @@ Route::view('dashboard', 'dashboard')
 Route::view('profile', 'profile')
     ->middleware(['auth'])
     ->name('profile');
+
+Route::middleware('auth')->group(function (){
+    Route::resource('/alunos', AlunoController::class);
+
+});
 
 require __DIR__.'/auth.php';
