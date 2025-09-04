@@ -17,12 +17,12 @@ class AlunoController extends Controller
         return view('alunos.create');
     }
 
-    public function store(Request $requiret){
+    public function store(Request $request){
         Aluno::create($request->all());
         return redirect()->route('alunos.index');
     }
 
-    public function edit($aluno){
+    public function edit(aluno $aluno){
         return view('alunos.edit', compact ('aluno'));
     }
 
@@ -32,8 +32,8 @@ class AlunoController extends Controller
         return redirect()->route('alunos.index');
     }
 
-    public function destroy($aluno){
+    public function destroy(aluno $aluno){
         $aluno->delete();
-        return redirect()->route('aluno.index');
+        return redirect()->route('alunos.index');
     }
 }
